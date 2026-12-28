@@ -86,6 +86,85 @@ by the StudentRecord class. This prevents unauthorized
 modifications and ensures that scores are validated before
 being stored.
 
+## Question 2: Inheritance (Campus Shop Products)
+
+### Description
+
+This question demonstrates inheritance in PHP using a campus shop system.
+
+The `Product` class is the parent class. `FoodItem` and `ElectronicItem` inherit from `Product`, while `SmartPhone` inherits from `ElectronicItem`.
+
+The program demonstrates how child classes can reuse properties and methods from their parent classes.
+
+### How to Run
+
+Open the terminal in the project directory and enter:
+
+1. `cd q2-inheritance`
+2. `C:\xampp\php\php.exe index.php`
+
+### Program Output
+
+**Product Summaries**
+
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expiry Date: 2026-10-15
+
+Fresh Milk (FD-002) - GHS 35.00 | Expiry Date: 2027-06-30
+
+HP Laptop (EL-001) - GHS 5000.00 | Warranty: 12 months
+
+Samsung Galaxy A55 (SP-001) - GHS 4500.00 | Warranty: 12 months | Storage: 128 GB
+
+**Expiry Check**
+
+Rice expired? bool(true)
+
+Milk expired? bool(false)
+
+**Discount Test**
+
+Phone before discount: Samsung Galaxy A55 (SP-001) - GHS 4500.00 | Warranty: 12 months | Storage: 128 GB
+
+Phone after 10% discount: Samsung Galaxy A55 (SP-001) - GHS 4050.00 | Warranty: 12 months | Storage: 128 GB
+
+**Inheritance Test**
+
+Is SmartPhone a Product? bool(true)
+
+Is SmartPhone an ElectronicItem? bool(true)
+
+Direct parent of SmartPhone: ElectronicItem
+
+### Why SmartPhone Can Access $this->name but Not $this->sku
+
+The `SmartPhone` class can access `$this->name` because the property is declared `protected` in the `Product` class.
+
+Protected properties are accessible within the class where they are declared and its subclasses.
+
+However, `$this->sku` is declared `private` in `Product`.
+
+Private properties can only be accessed directly within the class where they are declared. Therefore, `SmartPhone` cannot directly access `$this->sku`.
+
+Instead, it can retrieve the SKU using the inherited public method `getSku()`.
+
+### Attempting to Override getSku()
+
+To test the `final` keyword, I temporarily added a `getSku()` method to the `FoodItem` class.
+
+When I ran the program, PHP displayed the following error:
+
+**PHP Fatal error: Cannot override final method Product::getSku() in FoodItem.php on line 32**
+
+### Explanation of the Error
+
+The error occurred because `getSku()` was declared as a `final` method in the `Product` class.
+
+In PHP, a final method cannot be overridden by a child class.
+
+This ensures that subclasses cannot replace the original implementation of `getSku()`.
+
+After recording the error, I removed the temporary method to restore the working program.
+
 ## AI Tool Usage
 
 Microsoft Copilot was used to assist with understanding the

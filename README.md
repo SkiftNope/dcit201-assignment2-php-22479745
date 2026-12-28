@@ -254,6 +254,75 @@ The new class would define its own `getName()` and `getFee()` methods.
 
 I would not need to change the existing `checkout()` function because it already accepts any object that implements the `PaymentMethod` interface.
 
+## Question 4: Abstraction (Report Exporters)
+
+### Description
+
+This question demonstrates abstraction in PHP using a report exporting system.
+
+The program exports student lab scores into two different formats: CSV and Markdown.
+
+An interface called `Exportable` defines the methods that every exporter must implement. An abstract class called `ReportExporter` provides the common export process, while the `CsvExporter` and `MarkdownExporter` classes provide their own formatting.
+
+A `Timestampable` trait is also used to add the report generation date.
+
+### How to Run
+
+Open the terminal in the project directory and enter:
+
+`cd q4-abstraction`
+`C:\xampp\php\php.exe index.php`
+
+### Program Output
+
+**CSV Report**
+
+Name,Student ID,Course,Score
+Ama,22479211,DCIT 201,85
+Kojo,22479481,DCIT 201,72
+Esi,22476789,DCIT 201,90
+
+Total Records: 3
+Generated on 2026-12-28
+
+**Markdown Report**
+
+# Student Lab Scores
+
+| Name | Student ID | Course | Score |
+| --- | --- | --- | --- |
+| Ama | 22479211 | DCIT 201 | 85 |
+| Kojo | 22479481 | DCIT 201 | 72 |
+| Esi | 22476789 | DCIT 201 | 90 |
+
+Total Records: 3
+Generated on 2026-12-28
+
+**Saved Files**
+
+CSV File: output/student_scores.csv
+Markdown File: output/student_scores.md
+
+**Abstract Class Test**
+
+Cannot instantiate ReportExporter because it is an abstract class.
+
+### Why export() Is Final While formatHeader() and formatRow() Are Abstract
+
+The `export()` method is final because the main export process should remain the same for every exporter. It handles the header, rows and footer, so child classes should not change this process.
+
+The `formatHeader()` and `formatRow()` methods are abstract because different exporters need different formatting. For example, the CSV exporter separates values with commas, while the Markdown exporter creates a table.
+
+### Roles of the Interface, Abstract Class and Trait
+
+The `Exportable` interface defines the methods that every exporter must have. It ensures that all exporters provide an `export()` method and a `getFileExtension()` method.
+
+The `ReportExporter` abstract class provides the common functionality shared by the exporters. It contains the title, date, footer method and final export process. It also requires child classes to implement their own header and row formatting methods.
+
+The `Timestampable` trait provides the reusable `stamp()` method, which adds the generation date to the report.
+
+Together, these three features help organise the code, encourage reuse and allow different report formats to follow the same export process.
+
 ## AI Tool Usage
 
 Microsoft Copilot was used to assist with understanding the

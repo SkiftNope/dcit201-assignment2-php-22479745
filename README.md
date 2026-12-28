@@ -165,6 +165,95 @@ This ensures that subclasses cannot replace the original implementation of `getS
 
 After recording the error, I removed the temporary method to restore the working program.
 
+## Question 3: Polymorphism (Checkout Payment Methods)
+
+### Description
+
+This question demonstrates polymorphism in PHP using an online checkout system.
+
+The program supports four payment methods: Mobile Money, Card Payment, Cash Payment and Bank Transfer.
+
+All four payment classes implement the `PaymentMethod` interface. Each class provides its own implementation of the `getName()` and `getFee()` methods.
+
+The `checkout()` function accepts any payment object that implements the interface and processes the payment without checking its specific class.
+
+### How to Run
+
+Open the terminal in the project directory and enter:
+
+`cd q3-polymorphism`
+`C:\xampp\php\php.exe index.php`
+
+### Program Output
+
+**Mobile Money Payment**
+
+Payment Method: MTN Mobile Money
+
+Amount: GHS 200.00
+
+Fee: GHS 2.00
+
+Total: GHS 202.00
+
+**Card Payment**
+
+Payment Method: Card Payment ending in 3456
+
+Amount: GHS 200.00
+
+Fee: GHS 5.00
+
+Total: GHS 205.00
+
+**Cash Payment**
+
+Payment Method: Cash Payment
+
+Amount: GHS 200.00
+
+Fee: GHS 0.00
+
+Total: GHS 200.00
+
+**Bank Transfer**
+
+Payment Method: GCB Bank Transfer
+
+Amount: GHS 200.00
+
+Fee: GHS 3.50
+
+Total: GHS 203.50
+
+**Total Fees**
+
+Total Fees: GHS 10.50
+
+**Invalid Mobile Money Number Test**
+
+Testing invalid mobile money number:
+
+Error: Invalid phone number
+
+### How checkout() Gives Different Results for Each Object
+
+The `checkout()` function gives different results because of polymorphism.
+
+All four payment classes implement the `PaymentMethod` interface, but each class has its own implementation of `getName()` and `getFee()`.
+
+When an object is passed to `checkout()`, PHP automatically calls the methods belonging to that particular object.
+
+This allows one function to handle different payment methods without changing its code.
+
+### Supporting a New Payment Type
+
+To support a new payment type such as a gift voucher, I would need to create a new `GiftVoucher` class that implements the `PaymentMethod` interface.
+
+The new class would define its own `getName()` and `getFee()` methods.
+
+I would not need to change the existing `checkout()` function because it already accepts any object that implements the `PaymentMethod` interface.
+
 ## AI Tool Usage
 
 Microsoft Copilot was used to assist with understanding the

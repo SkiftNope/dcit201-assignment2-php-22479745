@@ -1,13 +1,13 @@
-# DCIT 201 Assignment 2: Object-Oriented Programming in PHP
+# DCIT 201 Assignment 2 – Object-Oriented Programming in PHP
 
-## Student Information
-- Name: Ralph Caesar Johnson Jnr.
-- Student ID: 22479745
-- Course: DCIT 201 - Programming I
-- Academic Year: 2026/2027
+**Name:** Ralph Caesar Johnson Jnr.  
+**Student ID:** 22479745  
+**Course:** DCIT 201 – Programming I  
+**Academic Year:** 2026/2027
+**GitHub Repository:** https://github.com/SkiftNope/dcit201-assignment2-php-22479745
 
-## Repository
-Repository URL: To be added after publishing on GitHub.
+
+
 
 ## Project Description
 This project demonstrates four principles of Object-Oriented
@@ -328,3 +328,4 @@ Together, these three features help organise the code, encourage reuse and allow
 Microsoft Copilot was used to assist with understanding the
 assignment requirements, setting
 up the PHP environment, and troubleshooting errors.
+ChatGPT was used to explain object-oriented programming concepts, provide code examples, assist with debugging and help document the project in the README file.
